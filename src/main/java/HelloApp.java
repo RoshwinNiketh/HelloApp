@@ -1,23 +1,21 @@
 /**
- * HelloApp.java - A Java application that formats multiple names into a 
- * single greeting.
+ * HelloApp.java - A Java application demonstrating efficient string joining.
  *
- * This is the sixth step in the HelloApp journey (UC6). The application
- * constructs a single string from multiple command-line arguments. It uses
- * an enhanced for-loop to concatenate names with a comma delimiter, and 
- * then utilizes the String.substring() method to cleanly remove the trailing 
- * comma before displaying the final personalized greeting.
+ * This is the seventh step in the HelloApp journey (UC7). The application
+ * refactors the formatting logic by replacing manual loops and substring 
+ * extraction with Java's built-in String.join() method. This provides a 
+ * cleaner, more robust way to concatenate multiple command-line arguments 
+ * with a specific delimiter, while maintaining the default "World" fallback.
  *
  * @author Developer Name
- * @version 6.0
+ * @version 7.0
  */
 
 /**
  * Key Java Concepts Used:
- * 1. String Concatenation - Building a larger string piece by piece
- * 2. String.substring() - Extracting specific portions of text
- * 3. String.length() - Determining the exact size of a string dynamically
- * 4. Enhanced For-Loop - Iterating through the arguments array
+ * 1. String.join() - A built-in utility for joining arrays/collections
+ * 2. Code Refactoring - Improving internal code structure without changing behavior
+ * 3. Boilerplate Reduction - Writing less code to achieve the same result
  */
 public class HelloApp {
     public static void main(String[] args) {
@@ -25,18 +23,9 @@ public class HelloApp {
         if (args.length == 0) {
             System.out.println("Hello, World!");
         } else {
-            // Variable to hold all the names combined
-            String allNames = "";
-
-            // Loop through each name and add it to the string with a comma and space
-            for (String name : args) {
-                allNames = allNames + name + ", ";
-            }
-
-            // Remove the last two characters (the extra ", ")
-            // We take a substring from the very beginning (index 0) 
-            // up to the total length minus 2 characters.
-            allNames = allNames.substring(0, allNames.length() - 2);
+            // Use String.join to automatically combine the array elements
+            // separated by a comma and a space. No loops required!
+            String allNames = String.join(", ", args);
 
             // Print the final formatted greeting
             System.out.println("Hello, " + allNames + "!");
